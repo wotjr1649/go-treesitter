@@ -653,3 +653,25 @@ Node types and fields are unchanged (`node-types.json` is byte-identical with an
 
 Retire the patch in the approved pin move to an upstream source containing a fix for the reported defect. That move updates the
 patch corpus expectations. See the [schema register](docs/validation/grammar-schemas.md#unreleased-after-v070-python-await-patch).
+
+## Upgrading from v1.0.0-rc.1 to v1.0.0
+
+`v1.0.0` is the first stable release of the root. Its root code, public API and engine are those of `v1.0.0-rc.1`
+(`git diff --name-only 4c2c3cf <v1-commit>` lists no Go file, `go.mod` or `go.sum`; the status board records the
+[classified diff](docs/reports/release-critical-status.md#v100-release-scope)). It needs no source change.
+
+```sh
+go get github.com/wotjr1649/go-treesitter@v1.0.0
+git diff -- go.mod
+go list -m all
+```
+
+- **`@latest`.** The root's `@latest` was `v0.7.0` while only pre-releases existed above it; it now selects `v1.0.0`. A tool that
+  upgrades to `@latest` (`go get -u`, dependency bots) moves a `v0.7.0` consumer straight to `v1.0.0`.
+- **Grammar tags are unchanged.** No grammar module has a new tag and no grammar `go.mod` requires `v1.0.0`. Keep your grammar tags;
+  a grammar changes only when you request its new tag. See the [compatibility table](docs/reports/compatibility.md).
+- **Coming from `v0.7.0` or earlier.** Every entry of [Upgrading from v0.7.0 to v1.0.0-rc.1](#upgrading-from-v070-to-v100-rc1)
+  applies to `v1.0.0` unchanged: the parser, pool and tree guards, the per-call `MatchLimit`, the `Node.ChildCount` cost and the opt-in
+  query budgets.
+- **The release candidate.** `v1.0.0-rc.1` stays published as a pre-release and is not retracted. Its root ZIP differs from `v1.0.0` only
+  in documentation and CI data (`<root-zip-diff-summary>`).

@@ -1,10 +1,45 @@
 # Release-Critical status board
 
-Updated 2026-11-28 for the v1.0.0-rc.1 pre-release (25 grammar modules, two of them with new tags, engine ABI 4).
-The latest published release is v1.0.0-rc.1, a pre-release (see [Released](#released)); Go skips pre-releases, so `@latest` still selects v0.7.0.
+Updated <release-date> for the v1.0.0 release (25 grammar modules, no new grammar tag, engine ABI 4).
+The latest published release is v1.0.0 (see [Released](#released)); `@latest` of the root selects v1.0.0.
 Historical gate tables retain their original commits, pins and scope.
-The RC is in its 14-day soak ([scope](#v100-rc1-release-scope), [gates](#v100-rc1-preparation-gates)): a root defect report leads to a new RC; otherwise 1.0 follows with owner approval.
+The v1.0.0-rc.1 soak ended <soak-end-utc> without a root defect report ([scope](#v100-release-scope), [gates](#v100-preparation-gates)); the RC's own tables stay under [v1.0.0-rc.1](#v100-rc1-release-scope).
 The previous board for the `gotreesitter` carrier is in Git history at main `9ad82eb`.
+
+## v1.0.0 release scope
+
+- **Release-Critical scope.** Root `v1.0.0` and the same 25 grammar modules, engine ABI 4, at the tags of the `v1.0.0-rc.1` combination: `css` `v0.8.0`,
+  `python` `v0.7.0`, `swift`, `xml`, `ruby` and `powershell` at `v0.7.0` and 19 at `v0.6.0`. No grammar module gets a new tag and no grammar `go.mod` requires
+  `v1.0.0`, so Go selects the new root only when a consumer asks for it or resolves `@latest` (<owner-decision-ref>). The
+  [migration notes](../../MIGRATING.md#upgrading-from-v100-rc1-to-v100) describe the upgrade and the
+  [compatibility table](compatibility.md) binds each tested combination to its commits and evidence.
+- **RC exit (ADR-0028 amendment, [validation](../specs/validation.md#root-rc-and-10-scope)).** The soak ran from <soak-start-utc> (<soak-start-basis>) to <soak-end-utc>.
+  Root defect reports in that window: <n> (`gh issue list --state all --search "created:>=2026-11-28"`, listed here: <issue-list>). Changes merged to `main` after `4c2c3cf`:
+  <merged-prs-since-rc1>. `git diff --name-only --no-renames 4c2c3cf <v1-commit>` lists <n-files> paths, classified as: root code and tests, `go.mod`, `go.sum`,
+  `internal/`, `experimental/`, `testdata/`: <n-root-code> (`git diff --name-only 4c2c3cf <v1-commit> -- '*.go' go.mod go.sum internal experimental testdata`); contracts under
+  `docs/specs` and `docs/design`: <n-contract-paths> (<contract-path-classification>); CI workflows: <ci-paths>; `tools/gen/pins.json`: <pins-change>; grammar modules: <grammar-paths>;
+  documentation, data and nested tool modules: <other-paths>. Owner classification: <owner-decision-ref>.
+- **Root changes since `v1.0.0-rc.1`.** <none-or-list>. The root `v1.0.0` tree equals the `v1.0.0-rc.1` tree in root code, public API and `go.mod`; the root ZIP differs only in <root-zip-diff-summary>.
+- **Release policy (ADR-0028, [publication.md](../specs/publication.md#multi-module-release)).** The gated candidate stays `8e3b27146ae7a34c8fb7a6850420151c03f36648`
+  (the [declaration](https://github.com/wotjr1649/go-treesitter/pull/180#issuecomment-7206947173), SHA-256 `9d4f4de61eb49a9ac35508912dde3b24cf7aaa440da1f3cfc0c9a5a9b622befc`). The release commit `<v1-commit>`
+  (the merge of <v1-doc-pr>) has it and `4c2c3cf` as ancestors. Tags, tag pushes, the GitHub release and its publication each require separate owner authority.
+
+## v1.0.0 preparation gates
+
+Gate results on the candidate `8e3b271` are those of the [v1.0.0-rc.1 table](#v100-rc1-preparation-gates); they bind root code that `v1.0.0` does not change (<owner-decision-ref>). The rows below are the checks that belong to the release commit
+`<v1-commit>`.
+
+| Gate | v1.0.0 result | Scope |
+|---|---|---|
+| RC exit and candidate-to-release diff | <result> | Soak, root defect reports and the classified diff above. |
+| Push runs on the release commit | <result> | The six first-attempt push workflows on `<v1-commit>`: API guard <run-id>, pin-move <run-id>, Windows <run-id>, Engine <run-id>, conformance <run-id>, Regeneration <run-id>. |
+| API compatibility | <result> | `api-guard` against `v1.0.0-rc.1` (the baseline on `main`) and a local `apidiff` against `v0.7.0`: <apidiff-summary>. |
+| Scheduled runs in the soak | <result> | Nightly diff, balancing cancellation, bench and upstream watch that ran on `main` after `4c2c3cf`: <scheduled-runs>. Observations, not gate runs. |
+| Upstream watch | <result> | Latest run on the release commit: <run-id>; the `wasm2go` finding of [limitations](limitations.md) row 40 is <exception-status>. |
+| Root ZIP rehearsal (step 1) | <result> | Commit `<v1-commit>`, <host>, <go-version>, file `GOPROXY`, empty module cache, no `replace`: root `v1.0.0` with all 25 grammars at the `v1.0.0-rc.1` combination tags. Root ZIP <root-zip-bytes> bytes, <root-zip-entries> entries, SHA-256 `<root-zip-sha256>`, reproducible; ZIP `<root-zip-h1>`, `go.mod` `h1:KJIvMYLvodmn4BQJCoD6xv78V+az/OFejtkmaybKoGk=` expected. |
+| Tag/proxy resolution (steps 3 and 6) | <result> | `GOPROXY=direct` and `https://proxy.golang.org` resolve `v1.0.0` to `<v1-commit>` with the rehearsal checksums; `@latest` is <latest-result>. |
+| Hosted published-consumers run | <result> | Profile [`v1.0.0.json`](../../tools/lane/published-consumers/v1.0.0.json), five platforms, run `<run-id-published-consumers>`. |
+| Draft assets, publication and published mirror assets (steps 7 to 10) | <result> | 27 assets: the 26 source archives and `SHA256SUMS`, the same set as `v1.0.0-rc.1`; digests <digest-result>; `gh release verify v1.0.0` <verify-result>; anonymous download of the 26 source rows <download-result>. |
 
 ## v1.0.0-rc.1 release scope
 

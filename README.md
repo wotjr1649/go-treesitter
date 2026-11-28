@@ -1,6 +1,6 @@
 # go-treesitter
 
-**[Preview v0.7.0](https://github.com/wotjr1649/go-treesitter/releases/tag/v0.7.0)** (GitHub pre-release).
+**[v1.0.0](https://github.com/wotjr1649/go-treesitter/releases/tag/v1.0.0)**
 A CGO-free Go library for [tree-sitter](https://tree-sitter.github.io/). Each grammar
 module is generated from the unmodified upstream tree-sitter runtime and pinned grammar C (wasm translated to Go by
 `tools/gen`). Grammar C may carry recorded temporary
@@ -42,8 +42,8 @@ grammar and inputs.
 
 ## Use
 
-The root module has no grammar. v0.7.0 provides 25 grammar modules using engine ABI 4: five at new `v0.7.0` tags
-(`css`, `powershell`, `ruby`, `swift`, `xml`) and 20 that keep their `v0.6.0` tags ([tag table](#use)).
+The root module has no grammar. v1.0.0 pairs with 25 grammar modules using engine ABI 4, at the tags of the table below
+(`css` `v0.8.0`, `python` `v0.7.0`, four modules at `v0.7.0` and 19 at `v0.6.0`).
 Add the modules you need
 under `grammars/`: `bash`, `c`, `cpp`, `csharp`, `css`, `dart`, `golang`, `html`, `java`, `javascript` (including JSX),
 `json`, `kotlin`, `php` (PHP parser only), `postgres` (PostgreSQL SQL only; PL/pgSQL excluded), `powershell`,
@@ -70,35 +70,34 @@ Each language has exactly one grammar source repository, chosen by the tiers of
 Exact revisions are in [pins.json](tools/gen/pins.json). Bash, CSS, Go, HTML, PowerShell, Python, Ruby, Rust, XML and YAML carry recorded temporary patches
 ([ADR-0023](docs/design/decisions/ADR-0023-temporary-upstream-grammar-patches.md); each module's README lists them).
 See the [status board](docs/reports/release-critical-status.md) for gate results and publication evidence, and
-[limitations](docs/reports/limitations.md) for the scope of this Preview.
+[limitations](docs/reports/limitations.md) for the scope of this release.
 
 A grammar module is versioned independently of the root ([ADR-0028](docs/design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#decision)).
-v0.7.0 gives new tags to the five modules whose pin or patches changed after v0.6.0; the other 20 modules have no
-change to release and keep their published tags.
+v1.0.0 gives no grammar module a new tag: it keeps the tags of the v1.0.0-rc.1 release combination.
 
 | Grammar tag | Modules | Minimum root |
 |---|---|---|
-| `grammars/<dir>/v0.7.0` (new) | `css`, `powershell`, `ruby`, `swift`, `xml` | `v0.6.0` |
-| `grammars/<dir>/v0.6.0` (carried forward) | `bash`, `c`, `cpp`, `csharp`, `dart`, `golang`, `html`, `java`, `javascript`, `json`, `kotlin`, `php`, `postgres`, `python`, `r`, `rust`, `tsql`, `tsx`, `typescript`, `yaml` | `v0.6.0` |
+| `grammars/css/v0.8.0` | `css` | `v0.7.0` |
+| `grammars/python/v0.7.0` | `python` | `v0.7.0` |
+| `grammars/<dir>/v0.7.0` | `powershell`, `ruby`, `swift`, `xml` | `v0.6.0` |
+| `grammars/<dir>/v0.6.0` | `bash`, `c`, `cpp`, `csharp`, `dart`, `golang`, `html`, `java`, `javascript`, `json`, `kotlin`, `php`, `postgres`, `r`, `rust`, `tsql`, `tsx`, `typescript`, `yaml` | `v0.6.0` |
 
-Go selects the highest root that any selected module requires. Each new tag declares root `v0.6.0` as its minimum;
-root `v0.7.0` is the recommended pairing. The [compatibility table](docs/reports/compatibility.md) records the tested combinations and the
-[support table](docs/reports/grammar-support.md) lists known limits by tag.
-
-The root pre-release `v1.0.0-rc.1` pairs with two newer grammar tags, `grammars/css/v0.8.0` and `grammars/python/v0.7.0`, each with minimum
-root `v0.7.0`; every other tag above stays as listed. Request the RC by name (`go get github.com/wotjr1649/go-treesitter@v1.0.0-rc.1`):
-`@latest` still selects `v0.7.0` while it is the latest final version. See the
-[migration notes](MIGRATING.md#upgrading-from-v070-to-v100-rc1).
+Go selects the highest root that any selected module requires. No grammar `go.mod` requires v1.0.0: the highest minimum root is
+`v0.7.0`, so a consumer that only upgrades a grammar keeps its root, and root `v1.0.0` is the recommended pairing for every tag
+above. `@latest` of the root now selects `v1.0.0`. The [compatibility table](docs/reports/compatibility.md) records the tested
+combinations and the [support table](docs/reports/grammar-support.md) lists known limits by tag. Coming from v0.7.0, read the
+[migration notes](MIGRATING.md#upgrading-from-v070-to-v100-rc1) and then
+[from v1.0.0-rc.1 to v1.0.0](MIGRATING.md#upgrading-from-v100-rc1-to-v100). The pre-release `v1.0.0-rc.1` stays published.
 
 Install the root and the grammar modules you use, each at the tag in the table above. For example,
 
 ```sh
-go get github.com/wotjr1649/go-treesitter@v0.7.0
+go get github.com/wotjr1649/go-treesitter@v1.0.0
 go get github.com/wotjr1649/go-treesitter/grammars/golang@v0.6.0
 go get github.com/wotjr1649/go-treesitter/grammars/swift@v0.7.0
 ```
 
-Upgrading only the root to v0.7.0 keeps your existing grammar tags; a grammar changes only when you request its new tag.
+Upgrading only the root to v1.0.0 keeps your existing grammar tags; a grammar changes only when you request its new tag.
 
 ```go
 import (
@@ -196,11 +195,11 @@ grammar, input and machine:
 | `ParseSnapshot` instead of `Parse` + `Close` | +33–76% (large inputs), +18–48% (small files) |
 | First parse on a new instance | +15–20% |
 
-Preview [limitations](docs/reports/limitations.md); coming from the removed `syntax` API: [MIGRATING.md](MIGRATING.md).
+[Limitations](docs/reports/limitations.md); coming from the removed `syntax` API: [MIGRATING.md](MIGRATING.md).
 
 ## Support
 
-The support policy takes effect at 1.0; until then this is a Preview. From 1.0, security and defect fixes cover the
+The support policy applies from v1.0.0: security and defect fixes cover the
 latest 1.x minor and the preceding 1.x minor (if any) of the root module, and the latest tag of each grammar module.
 Response time is best-effort. Details: [SECURITY.md](SECURITY.md).
 

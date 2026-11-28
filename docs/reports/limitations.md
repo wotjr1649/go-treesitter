@@ -1,7 +1,7 @@
-# Preview limitations (v0.7.0), with RC scope rows
+# Limitations (v1.0.0 and the v0.x Previews), with RC scope rows
 
-What the preview does not do or has not shown. Rows marked "RC scope" (36-38) also bind the root `v1.0.0-rc.N` and 1.0. Gate results and their evidence levels are on the
-[status board](release-critical-status.md), alongside the publication records for v0.7.0, the latest final release, and the v1.0.0-rc.1 pre-release, the latest published release.
+What the library does not do or has not shown. Rows marked "RC scope" (36-38) bound the root `v1.0.0-rc.N` and bind 1.0. Gate results and their evidence levels are on the
+[status board](release-critical-status.md), alongside the publication records for v1.0.0, the latest published release, v1.0.0-rc.1 and v0.7.0.
 The [per-grammar support table](grammar-support.md) gives the affected tags, tree outcomes and
 re-review conditions for the grammar limits below.
 
