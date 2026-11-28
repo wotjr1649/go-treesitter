@@ -117,7 +117,9 @@ This is an owner decision of 2026-11-28 on the release schedule of `v1.0.0-rc.1`
    (2026-11-28T05:11:38Z). The soak ends 2026-12-01T05:11:38Z.
 2. **Conditions for 1.0.** (a) No root defect report in the window: an issue that the owner judges to be a defect in the root package, `internal/engine`, the engine ABI,
    the packaging or the documented root contract, or a private report of such a defect. (b) The scheduled runs on `main` in the window pass: the nightly diff, the balancing
-   cancellation run and the weekly bench of 2026-11-29. (c) A final published-consumers check of `v1.0.0-rc.1` passes on its five platforms. Otherwise a new RC is cut.
+   cancellation run and the weekly bench of 2026-11-29. (c) A final published-consumers check of `v1.0.0-rc.1` passes on its five platforms. A defect report under (a) cuts a new RC.
+   A failed run under (b) or (c) is kept and classified by the owner: a cause in the root package, `internal/engine`, the engine ABI, the packaging or the documented
+   root contract cuts a new RC; an external cause (for example a proxy or runner outage) is recorded, and the owner may approve one new run of the same check, which must pass.
    The weekly upstream watch keeps its known external `wasm2go` failure ([limitations](../../reports/limitations.md), row 40); the owner's per-case exception for that row covers
    the watch runs up to and including 1.0.
 3. **Scope.** The decision changes no root code, public API or behavior contract, and therefore does not cut a new RC under item 3 of the 2026-11-25 amendment. The gate

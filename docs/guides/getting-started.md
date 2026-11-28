@@ -401,7 +401,7 @@ declares the minimum root it needs. Go selects the highest root that any module 
 | Question | Document |
 |---|---|
 | What a parse result guarantees, and what not to assume | [parser-result.md](../specs/parser-result.md) |
-| What the Preview does not do or has not shown (queries, memory, cancellation, encodings) | [limitations.md](../reports/limitations.md) |
+| What the library does not do or has not shown (queries, memory, cancellation, encodings) | [limitations.md](../reports/limitations.md) |
 | Known defects per grammar tag, with the input that shows each | [grammar-support.md](../reports/grammar-support.md) and [known-gaps](../known-gaps/) |
 | Which API is stable, experimental or generator-only | [api-stability.md](../design/api-stability.md) |
 | Query predicates, regex subset and query costs | [query-abi.md](../design/query-abi.md) |
