@@ -123,3 +123,6 @@ This is an owner decision of 2026-11-28 on the release schedule of `v1.0.0-rc.1`
 3. **Scope.** The decision changes no root code, public API or behavior contract, and therefore does not cut a new RC under item 3 of the 2026-11-25 amendment. The gate
    rules, the root scope and the RC-exit conditions other than the duration stay as written.
 4. **Later RCs.** Any later RC keeps the 14 days unless the owner decides otherwise in a new amendment.
+5. **1.0 candidate.** The 1.0 candidate is the gated rc.1 candidate `8e3b271` (owner decision, 2026-11-28). The step-1 release gates
+   of 1.0, including the scoped nightly diff, are its declared runs; the release commit adds its push runs, the root ZIP rehearsal, the
+   tag and proxy checks and the published-consumers run, and its differences from `8e3b271` are classified on the status board.
