@@ -128,3 +128,22 @@ This is an owner decision of 2026-11-28 on the release schedule of `v1.0.0-rc.1`
 5. **1.0 candidate.** The 1.0 candidate is the gated rc.1 candidate `8e3b271` (owner decision, 2026-11-28). The step-1 release gates
    of 1.0, including the scoped nightly diff, are its declared runs; the release commit adds its push runs, the root ZIP rehearsal, the
    tag and proxy checks and the published-consumers run, and its differences from `8e3b271` are classified on the status board.
+
+## Amendment 2026-12-02: RC exit definitions
+
+This amendment makes the RC-exit rules of the 2026-11-25 amendment (items 3 and 5) precise. It changes no gate criterion and no gate scope.
+
+1. **Planning figure.** "Plan about six weeks" in decision 1 was a planning estimate for the whole path from `v0.7.0`. It binds nothing. The RC exit is the
+   14-day rule of item 3 of the 2026-11-25 amendment.
+2. **Root change.** A *root change* is a change, after an RC's release commit, to (a) root code: the root package's Go files, `internal/`, `experimental/`,
+   `testdata/`, `go.mod` and `go.sum`; (b) the public API; or (c) a rule stated in `docs/specs/` or `docs/design/`. "Root code, the public API or contracts" in
+   item 5, in `validation.md` and in `publication.md` means a root change. A root change cuts a new RC and repeats the affected gates. Changes to grammar
+   modules, `pins.json` (including `mirrors`), CI workflows, `tools/` and documentation, and edits in `docs/specs/` or `docs/design/` that only record what a
+   release did or fix wording without changing a rule, are classified separately and recorded with the candidate-to-release diff.
+3. **Soak clock.** The 14 days run from the publication time of the RC's GitHub release (`published_at`) to the same time 14 days later. A new RC restarts the
+   count. The owner's 2026-11-28 decision shortened the soak of `v1.0.0-rc.1` only; later RCs keep 14 days.
+4. **1.0 and the gates.** When the candidate-to-release diff of the last RC contains no root change, the 1.0 release commit has that RC's gated candidate as its
+   candidate and carries its Release-Critical and Release gate results, including the step 1 gates of the publication procedure. The release commit still needs
+   the six push runs (first attempts; a job that no runner started may be re-run once and the re-run is recorded), the step 1 rehearsal and steps 3 and 6 of the publication procedure. A root change makes the release commit a new RC instead.
+5. **Owner approval.** "14 days without root defect reports lead to 1.0" does not tag or publish. The owner's approval of the tag, the draft release and its
+   publication (publication steps 2, 7 and 9) is still required.
