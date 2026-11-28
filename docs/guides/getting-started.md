@@ -6,7 +6,7 @@ and each Go snippet is that test's text. A test compares them, so a drift betwee
 conformance workflow runs these examples in group g2.
 To run them locally, use `cd tools/conformance && go test -run '^Example' .`.
 
-This is a Preview (v0.x): the compatibility rules of [api-stability.md](../design/api-stability.md) start at root 1.0.
+The root follows the compatibility rules of [api-stability.md](../design/api-stability.md) from v1.0.0; v0.x tags were Previews.
 For the exact contracts read [parser-result.md](../specs/parser-result.md) and the package documentation
 (`go doc -all github.com/wotjr1649/go-treesitter`).
 

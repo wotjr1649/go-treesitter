@@ -2,9 +2,9 @@
 
 ## Supported versions
 
-This policy takes effect at 1.0. Until then the project is a Preview: only the latest released version gets fixes.
+This policy applies from root v1.0.0. Releases before it were Previews: only their latest version got fixes.
 
-From 1.0, security and defect fixes go to:
+Security and defect fixes go to:
 
 - **Root module:** the latest 1.x minor and the preceding 1.x minor, if any (a 0.x Preview
   version is never supported this way).
