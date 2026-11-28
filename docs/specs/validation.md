@@ -124,7 +124,8 @@ decides these rules for the root RC and 1.0.
   amd64 local bench of all 25 grammars on the same candidate commit.
 - **RC exit.** A change to root code, the public API or contracts during an RC cuts a new RC and repeats the
   affected gates. Changes to grammar modules, `pins.json` and CI workflows are classified separately and recorded
-  with the candidate-to-release diff. Otherwise 14 days without root defect reports lead to 1.0.
+  with the candidate-to-release diff. Otherwise 14 days without root defect reports lead to 1.0
+  (for `v1.0.0-rc.1` the owner shortened this to 3 days with conditions: [ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit)).
 
 ## Known-regression ratchet
 

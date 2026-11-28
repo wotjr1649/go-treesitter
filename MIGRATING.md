@@ -674,4 +674,4 @@ go list -m all
   applies to `v1.0.0` unchanged: the parser, pool and tree guards, the per-call `MatchLimit`, the `Node.ChildCount` cost and the opt-in
   query budgets.
 - **The release candidate.** `v1.0.0-rc.1` stays published as a pre-release and is not retracted. Its root ZIP differs from `v1.0.0` only
-  in documentation and CI data (`<root-zip-diff-summary>`).
+  in documentation (including a record-only line in `docs/specs/publication.md`), CI workflow and lane-driver defaults, and the `v1.0.0` profile; the ZIP `h1` differs because it covers the module version.
