@@ -108,3 +108,23 @@ text, except as item 5 states. [Validation contract](../../specs/validation.md#r
 5. **RC change classification (owner decision, 2026-11-26).** In decision 1 and in item 3, "root code, contract
    or inputs" reads "root code, the public API or contracts". Changes to grammar modules, `pins.json` and CI
    workflows are classified separately and recorded with the candidate-to-release diff.
+
+## Amendment 2026-11-28: rc.1 exit
+
+This is an owner decision of 2026-11-28 on the release schedule of `v1.0.0-rc.1` only. It replaces no other text.
+
+1. **Shortened soak.** For `v1.0.0-rc.1` the 14 days of the 2026-11-25 amendment, item 3, are 3 days, counted from the publication of its GitHub release
+   (2026-11-28T05:11:38Z). The soak ends 2026-12-01T05:11:38Z.
+2. **Conditions for 1.0.** (a) No root defect report in the window: an issue that the owner judges to be a defect in the root package, `internal/engine`, the engine ABI,
+   the packaging or the documented root contract, or a private report of such a defect. (b) The scheduled runs on `main` in the window pass: the nightly diff, the balancing
+   cancellation run and the weekly bench of 2026-11-29. (c) A final published-consumers check of `v1.0.0-rc.1` passes on its five platforms. A defect report under (a) cuts a new RC.
+   A failed run under (b) or (c) is kept and classified by the owner: a cause in the root package, `internal/engine`, the engine ABI, the packaging or the documented
+   root contract cuts a new RC; an external cause (for example a proxy or runner outage) is recorded, and the owner may approve one new run of the same check, which must pass.
+   The weekly upstream watch keeps its known external `wasm2go` failure ([limitations](../../reports/limitations.md), row 40); the owner's per-case exception for that row covers
+   the watch runs up to and including 1.0.
+3. **Scope.** The decision changes no root code, public API or behavior contract, and therefore does not cut a new RC under item 3 of the 2026-11-25 amendment. The gate
+   rules, the root scope and the RC-exit conditions other than the duration stay as written.
+4. **Later RCs.** Any later RC keeps the 14 days unless the owner decides otherwise in a new amendment.
+5. **1.0 candidate.** The 1.0 candidate is the gated rc.1 candidate `8e3b271` (owner decision, 2026-11-28). The step-1 release gates
+   of 1.0, including the scoped nightly diff, are its declared runs; the release commit adds its push runs, the root ZIP rehearsal, the
+   tag and proxy checks and the published-consumers run, and its differences from `8e3b271` are classified on the status board.

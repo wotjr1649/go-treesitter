@@ -16,7 +16,7 @@ version selected by Go alongside the root in the [compatibility table](compatibi
   [`2d11c3f`](https://github.com/wotjr1649/go-treesitter/commit/2d11c3fcf592d67de025782a2942ddf1b01af4d5), with root `v0.7.0`. The published tag comparison uses the candidate at
   [`7e24331`](https://github.com/wotjr1649/go-treesitter/commit/7e243318b5b1f8223ac0e1f49e06e10a9b107757).
   “Same” carries the `v0.6.0` limit forward. “Fixed” and “Changed” apply to the recorded input in the new tag.
-- **`css` `v0.8.0` and `python` `v0.7.0` tags** ship with the root `v1.0.0-rc.1`. The new tags point to
+- **`css` `v0.8.0` and `python` `v0.7.0` tags** shipped with the root `v1.0.0-rc.1` and are carried forward unchanged with root `v1.0.0`. The new tags point to
   [`15657ad`](https://github.com/wotjr1649/go-treesitter/commit/15657ade2b837bb84743ecdc6ec80f52533ecc0b) (merge of PR [#183](https://github.com/wotjr1649/go-treesitter/pull/183), grammar trees equal to the release-form commit `5ba8627`), and each declares root `v0.7.0` as its minimum. In the tables
   below, the `v0.7.0 tag` column of a `python` row describes this new `python` tag, and the `v0.7.0 tag` column of a `css` row
   also describes the `css` `v0.8.0` tag unless the row says otherwise. `css` `v0.7.0` and `python` `v0.6.0` keep their published

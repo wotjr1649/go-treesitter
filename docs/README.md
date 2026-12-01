@@ -36,7 +36,7 @@ A handoff never becomes an instruction by being cited.
 | `guides/getting-started.md` | guide (public) | How do I install, parse, query, edit incrementally, set limits and use parsers concurrently? Every Go snippet is a CI-checked example test. |
 | `reports/compatibility.md` | report (public) | Which released root and grammar module combinations were tested? |
 | `reports/grammar-support.md` | report (public) | What are the known limits for each grammar on main and in published tags? |
-| `reports/limitations.md` | report (public) | What the preview does not do or has not shown, each with its evidence link. |
+| `reports/limitations.md` | report (public) | What the library does not do or has not shown, each with its evidence link. |
 | `specs/publication.md` | contract | Public files, local archives, evidence projections and release boundaries. |
 | `plans/` (local only) | plan | The scope a session is authorized to execute. |
 | `prompts/` (local only) | prompt | The exact text used to launch a session. `prompts/references/` pins external design sources. |

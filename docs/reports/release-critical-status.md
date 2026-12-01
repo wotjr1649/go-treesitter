@@ -1,10 +1,64 @@
 # Release-Critical status board
 
-Updated 2026-11-28 for the v1.0.0-rc.1 pre-release (25 grammar modules, two of them with new tags, engine ABI 4).
-The latest published release is v1.0.0-rc.1, a pre-release (see [Released](#released)); Go skips pre-releases, so `@latest` still selects v0.7.0.
+Updated 2026-12-01 for the v1.0.0 release in preparation (25 grammar modules, no new grammar tag, engine ABI 4).
+The latest published release is v1.0.0-rc.1, a pre-release (see [Released](#released)); Go skips pre-releases, so `@latest` still selects v0.7.0 until v1.0.0 is published.
 Historical gate tables retain their original commits, pins and scope.
-The RC is in its 14-day soak ([scope](#v100-rc1-release-scope), [gates](#v100-rc1-preparation-gates)): a root defect report leads to a new RC; otherwise 1.0 follows with owner approval.
+The v1.0.0-rc.1 soak was shortened to 3 days by an owner decision ([ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit)) and ended 2026-12-01T05:11:38Z ([scope](#v100-release-scope), [gates](#v100-preparation-gates)). The v1.0.0 tag, release and publication each need separate owner authority.
 The previous board for the `gotreesitter` carrier is in Git history at main `9ad82eb`.
+
+## v1.0.0 release scope
+
+v1.0.0 is in preparation: no v1.0.0 tag or release exists in this tree. The post-release update records its publication under [Released](#released).
+
+- **Release-Critical scope.** Root `v1.0.0` and the same 25 grammar modules, engine ABI 4, at the tags of the `v1.0.0-rc.1` combination: `css` `v0.8.0`,
+  `python` `v0.7.0`, `swift`, `xml`, `ruby` and `powershell` at `v0.7.0` and 19 at `v0.6.0`. No grammar module gets a new tag and no grammar `go.mod` requires
+  `v1.0.0`, so Go selects the new root only when a consumer asks for it or resolves `@latest`. The
+  [migration notes](../../MIGRATING.md#upgrading-from-v100-rc1-to-v100) describe the upgrade and the
+  [compatibility table](compatibility.md) binds each tested combination to its commits and evidence.
+- **RC exit (owner decision, 2026-11-28).** The `v1.0.0-rc.1` soak is 3 days counted from the publication of its GitHub release, 2026-11-28T05:11:38Z, and ended
+  2026-12-01T05:11:38Z ([ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit);
+  [validation](../specs/validation.md#root-rc-and-10-scope)). Conditions and results: (a) root defect reports in the window: none
+  (`gh issue list`, `gh search issues` and `gh pr list` listed in the soak-exit record: no issue or pull request created in the window; issue #42 was updated only by the scheduled upstream watch; private reports confirmed by the owner: none);
+  (b) scheduled runs on `main` in the window: nightly diff [46135893549](https://github.com/wotjr1649/go-treesitter/actions/runs/46135893549), [46253104785](https://github.com/wotjr1649/go-treesitter/actions/runs/46253104785), [46412700479](https://github.com/wotjr1649/go-treesitter/actions/runs/46412700479) (50/50 jobs each), balancing cancellation [46143963939](https://github.com/wotjr1649/go-treesitter/actions/runs/46143963939), [46262768625](https://github.com/wotjr1649/go-treesitter/actions/runs/46262768625), [46438441844](https://github.com/wotjr1649/go-treesitter/actions/runs/46438441844) (25/25 jobs each) and the weekly bench of 2026-11-29 [46268489667](https://github.com/wotjr1649/go-treesitter/actions/runs/46268489667) (125/125 jobs);
+  (c) a final published-consumers check of `v1.0.0-rc.1` on five platforms: run [46677296541](https://github.com/wotjr1649/go-treesitter/actions/runs/46677296541), passed on all five platforms. The weekly upstream watch keeps its known external
+  `wasm2go` finding; its exception (limitations row 40) covers the watch runs up to and including 1.0: [46439680415](https://github.com/wotjr1649/go-treesitter/actions/runs/46439680415) (2026-11-30). The same run also reported a new `swift` warning (nvim-treesitter pins `alex-pinkus/tree-sitter-swift` at `a8bf5cf40bf3` of 2026-11-28; the pin here is `fef1236022cc`), which the owner classified on 2026-12-01 as external: a grammar-pin freshness notice, not a root defect; the `swift` pin move is a separate pin move after 1.0.
+- **Candidate and release commit.** The 1.0 candidate is the gated candidate `8e3b27146ae7a34c8fb7a6850420151c03f36648` (the
+  [declaration](https://github.com/wotjr1649/go-treesitter/pull/180#issuecomment-7206947173), SHA-256 `9d4f4de61eb49a9ac35508912dde3b24cf7aaa440da1f3cfc0c9a5a9b622befc`): the step 1
+  gates, including the scoped nightly diff (run [45920184625](https://github.com/wotjr1649/go-treesitter/actions/runs/45920184625)), are its runs. `main` was frozen except soak records
+  from 2026-11-28 until the release commit `<v1-commit>` (the merge of <v1-doc-pr>), so the release commit is the candidate plus documentation and data plus PR #184
+  (merged since `v1.0.0-rc.1`: PR [#183](https://github.com/wotjr1649/go-treesitter/pull/183), the grammar release form, whose `go.mod`/`go.sum` changes PR #184 reverted, and PR [#184](https://github.com/wotjr1649/go-treesitter/pull/184)). No separate step-1 nightly diff runs on the release commit: the owner declared the 1.0 candidate to be `8e3b271` ([ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit), item 5). Tags, tag pushes, the GitHub release and its publication each require separate owner authority.
+- **Candidate-to-release diff** (`git diff --name-only --no-renames 4c2c3cf <v1-commit>`: 21 paths; `git diff --name-only --no-renames 8e3b271 <v1-commit>` for the candidate: 22 paths). The rule that covers each group:
+  - Root code, `go.mod`, `go.sum`, `internal/`, `experimental/`, `testdata/`: 0 paths. A change here cuts a new RC; none was made.
+  - `.github/workflows/api-guard.yml` and `published-consumers.yml` (PR #184: baseline tag and default inputs), `tools/gen/pins.json` (PR #184: `mirrors` only; the pins SHA-256 at the release commit is `aa722a2b74def413cb11741a58cc671c905d662ca26fc061c74c317c02eb26dd`), `tools/bench/go.mod`,
+    `tools/conformance/go.mod`, `tools/gen/README.md` and `tools/lane/published_consumers.py` (PR #184): classified separately and recorded with this diff (ADR-0028 amendment item 5; the lane driver with the CI workflows it runs). No grammar module changed.
+  - `docs/specs/publication.md`, two lines of PR #184 (the step-11 example and the archive count): a record-only change, owner classification of 2026-11-28; no rule changed
+    (`git diff 4c2c3cf 4eb35de -- docs/specs/publication.md`).
+  - `docs/design/decisions/ADR-0028-*.md` and `README.md` in that directory, one clause each in `docs/specs/validation.md` and `docs/specs/publication.md`: the Amendment 2026-11-28, an owner decision on the rc.1 release
+    schedule only. It changes no root code, public API or behavior contract and does not cut a new RC. Later RCs keep 14 days.
+  - Documentation and data (`README.md`, `MIGRATING.md`, `docs/reports/`, `tools/lane/published-consumers/v1.0.0.json`): the 1.0 documentation commit.
+  - `SECURITY.md`, `docs/README.md`, `docs/guides/getting-started.md`: wording that ends the Preview (owner decision of 2026-11-28); no rule changed.
+  The rc.1 rule below that a path outside the documentation and data paths "needs a new candidate" was written for the diff from the rc.1 candidate to its release commit. For the diff from the rc.1 release commit to
+  1.0, ADR-0028 amendment item 5 governs.
+- **Root changes since `v1.0.0-rc.1`.** None. The root `v1.0.0` tree equals the `v1.0.0-rc.1` tree in root code, public API and `go.mod`; the root ZIP differs only in documentation (including the record-only line in `docs/specs/publication.md`
+  and the amendment clauses), CI workflow and lane-driver defaults, and the `v1.0.0` profile; its `h1` differs because the module version is part of the ZIP, and the `go.mod` hash is unchanged.
+
+## v1.0.0 preparation gates
+
+Gate results on the candidate `8e3b271` are those of the [v1.0.0-rc.1 table](#v100-rc1-preparation-gates); they bind root code that `v1.0.0` does not change. The rows below belong to the soak window and to the release commit
+`<v1-commit>`.
+
+| Gate | v1.0.0 result | Scope |
+|---|---|---|
+| RC exit (soak) | **PASS** (owner, 2026-12-01) | The three conditions of the amendment and the classified diff above; the record is the local soak-exit file of 2026-12-01. |
+| Scheduled runs in the soak window | **PASS**, 7/7 runs on `4eb35de` | Nightly diff [46135893549](https://github.com/wotjr1649/go-treesitter/actions/runs/46135893549), [46253104785](https://github.com/wotjr1649/go-treesitter/actions/runs/46253104785), [46412700479](https://github.com/wotjr1649/go-treesitter/actions/runs/46412700479) (50/50 jobs each), balancing cancellation [46143963939](https://github.com/wotjr1649/go-treesitter/actions/runs/46143963939), [46262768625](https://github.com/wotjr1649/go-treesitter/actions/runs/46262768625), [46438441844](https://github.com/wotjr1649/go-treesitter/actions/runs/46438441844) (25/25 jobs each), weekly bench [46268489667](https://github.com/wotjr1649/go-treesitter/actions/runs/46268489667) (125/125 jobs), all on `main` after 2026-11-28T05:11:38Z. Observations that the owner's condition (b) requires to pass; not declared gate runs. |
+| Final published-consumers check of the RC | **PASS**, 5/5 jobs | Root `v1.0.0-rc.1`, profile `v1.0.0-rc.1`, five platforms, run [46677296541](https://github.com/wotjr1649/go-treesitter/actions/runs/46677296541) on `4eb35de`. In attempt 1 no hosted runner acquired the `darwin/arm64` job (cancelled with no step run; owner classification: external); attempt 2 re-ran only that job, the four other jobs are those of attempt 1. |
+| Upstream watch (observation) | **FAIL**, E1, 1/2 jobs (`watch` failed, `issue` passed); external | The latest scheduled runs before the tag: [46439680415](https://github.com/wotjr1649/go-treesitter/actions/runs/46439680415) (2026-11-30), two unaccepted warnings: the `wasm2go` finding and a new `swift` warning (nvim-treesitter pins `alex-pinkus/tree-sitter-swift` at `a8bf5cf40bf3` of 2026-11-28; the pin here is `fef1236022cc`), which the owner classified on 2026-12-01 as external: a grammar-pin freshness notice, not a root defect; the `swift` pin move is a separate pin move after 1.0. The `wasm2go` finding of [limitations](limitations.md) row 40 is covered by the owner's per-case exception up to and including 1.0. |
+| API compatibility | No incompatible change: no Go file differs from `v1.0.0-rc.1`, so the diff against `v0.7.0` is the 11 additions of the [rc.1 row](#v100-rc1-preparation-gates) (derived, not a new run) | Derived from the empty Go-file diff against `4c2c3cf`; no new `apidiff` run. The `api-guard` push run on the release commit compares with `v1.0.0-rc.1` (<run-id>). |
+| Push runs on the release commit | <result> | The six first-attempt push workflows on `<v1-commit>`: API guard <run-id>, pin-move <run-id>, Windows <run-id>, Engine <run-id>, conformance <run-id>, Regeneration <run-id>. |
+| Root ZIP rehearsal (step 1) | <result> | Commit `<v1-commit>`, <host>, <go-version>, file `GOPROXY`, empty module cache, no `replace`: root `v1.0.0` with all 25 grammars at the `v1.0.0-rc.1` combination tags. Root ZIP <root-zip-bytes> bytes, <root-zip-entries> entries, SHA-256 `<root-zip-sha256>`, reproducible; ZIP `<root-zip-h1>`, `go.mod` `h1:KJIvMYLvodmn4BQJCoD6xv78V+az/OFejtkmaybKoGk=` expected. |
+| Tag/proxy resolution (steps 3 and 6) | <result> | `GOPROXY=direct` and `https://proxy.golang.org` resolve `v1.0.0` to `<v1-commit>` with the rehearsal checksums; `@latest` is <latest-result>. |
+| Hosted published-consumers run | <result> | Profile [`v1.0.0.json`](../../tools/lane/published-consumers/v1.0.0.json), five platforms, run `<run-id-published-consumers>`. |
+| Draft assets, publication, published mirror assets and configured-base check (steps 7 to 11) | <result> | 27 assets: the 26 source archives and `SHA256SUMS`, the same set as `v1.0.0-rc.1`; digests <digest-result>; `gh release verify v1.0.0` <verify-result>; anonymous download of the 26 source rows from the published base <download-result> and, after the post-release update, from the configured first base. |
 
 ## v1.0.0-rc.1 release scope
 

@@ -76,7 +76,7 @@ Go versions are immutable once served by a proxy. Each remote write below needs 
   for that subset. For root RC and 1.0, use the [root scope](validation.md#root-rc-and-10-scope), including actual released
   grammars for engine ABIs 1–4. A root RC is a pre-release; a change to root code, the public API or contracts
   cuts a new RC (grammar module, `pins.json` and CI workflow changes are classified separately), and 14 days
-  without root defect reports lead to 1.0. Document grammar known gaps in the per-grammar support records.
+  without root defect reports lead to 1.0 (for `v1.0.0-rc.1`, 3 days with conditions: [ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit)). Document grammar known gaps in the per-grammar support records.
 - **Grammar-only release.** Run step 1 and steps 4–11 using the already published roots. Keep the existing
   grammar and pin-move gates. Record old and new pins, schema and tree/query changes, and migration examples,
   citing the owner release and owner CHANGELOG where applicable.
