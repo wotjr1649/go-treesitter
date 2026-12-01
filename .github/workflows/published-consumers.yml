@@ -6,11 +6,11 @@ on:
       root_version:
         description: Published root version for the root-only and mixed consumers
         type: string
-        default: v1.0.0-rc.1
+        default: v1.0.0
       combination:
         description: Release profile in tools/lane/published-consumers
         type: string
-        default: v1.0.0-rc.1
+        default: v1.0.0
 
 permissions:
   contents: read

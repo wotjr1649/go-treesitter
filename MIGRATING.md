@@ -657,7 +657,7 @@ patch corpus expectations. See the [schema register](docs/validation/grammar-sch
 ## Upgrading from v1.0.0-rc.1 to v1.0.0
 
 `v1.0.0` is the first stable release of the root. Its root code, public API and engine are those of `v1.0.0-rc.1`
-(`git diff --name-only 4c2c3cf <v1-commit>` lists no root Go file and no root `go.mod` or `go.sum`; the status board records the
+(`git diff --name-only 4c2c3cf 9aab5ab` lists no root Go file and no root `go.mod` or `go.sum`; the status board records the
 [classified diff](docs/reports/release-critical-status.md#v100-release-scope)). It needs no source change.
 
 ```sh
