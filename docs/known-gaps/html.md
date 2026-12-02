@@ -15,7 +15,7 @@ The source identity hashes canonical JSON `[runtime, wasiLibc, grammar]` from [`
 including source hashes and patch records. The module identity hashes its [`provenance.json`](../../grammars/html/provenance.json).
 
 - Source identity SHA-256: `ff08eeb173be1f3df2ba3c4d3d831556de49cfaa77059d8823a91a97bbc860f0`
-- Module provenance SHA-256: `73c2914d5605bf0c7a537c440136ea752face8aa1f98daab1391235b061fddb7`
+- Module provenance SHA-256: `fb915cc589dc13d286e205d06f23833c2c24ce343c9d3269e0969bccf218c7c0`
 
 ## html-hangul-tag-low-byte-mismatch
 
