@@ -42,6 +42,13 @@
     "reason": "[ADR-0024 tier review](https://github.com/wotjr1649/go-treesitter/blob/main/docs/design/decisions/ADR-0024-grammar-source-tiers.md#amendment-2026-11-16-tier-review-of-tier-1-sources-without-a-commit-in-12-months): no maintained fork under rule 6; retain the tier-1 source."
   },
   {
+    "component": "swift",
+    "kind": "nvim-treesitter: **we are behind**",
+    "accepted": "2026-12-02",
+    "expires": "2027-03-02",
+    "reason": "v1.0.0 and `grammars/swift/v0.7.0` ship the gated pin fef1236; nvim-treesitter's a8bf5cf (2026-11-28) is [26 commits later](https://github.com/alex-pinkus/tree-sitter-swift/compare/fef1236022ccde2d2bc5c32d4db8947c87a7f848...a8bf5cf40bf3) (condition, line-start bracket and nested-ternary parsing; Wasm build of the scanner). The pin moves in a separate grammar release after 1.0 (owner decision 2026-12-02)."
+  },
+  {
     "component": "tsx",
     "kind": "nvim-treesitter: **different repository**",
     "accepted": "2026-11-19",
