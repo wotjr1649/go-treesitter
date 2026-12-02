@@ -122,9 +122,11 @@ decides these rules for the root RC and 1.0.
   exception. The Release gate criteria stay as written above.
 - **Windows resources.** Bench CI includes hosted Windows amd64 and arm64. For the RC, also run the Windows
   amd64 local bench of all 25 grammars on the same candidate commit.
-- **RC exit.** A change to root code, the public API or contracts during an RC cuts a new RC and repeats the
-  affected gates. Changes to grammar modules, `pins.json` and CI workflows are classified separately and recorded
-  with the candidate-to-release diff. Otherwise 14 days without root defect reports lead to 1.0
+- **RC exit.** A root change (root code, the public API or a rule in `docs/specs` or `docs/design`; defined in the
+  [ADR-0028, Amendment 2026-12-02](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-12-02-rc-exit-definitions)) during an RC cuts a new RC and
+  repeats the affected gates. Changes to grammar modules, `pins.json`, CI workflows, `tools/` and documentation, and record-only edits in `docs/specs` and
+  `docs/design`, are classified separately and recorded with the candidate-to-release diff. Otherwise 14 days, counted from the publication of the RC's GitHub
+  release, without root defect reports lead to 1.0, which still needs the owner's approval of the tag, the draft release and its publication
   (for `v1.0.0-rc.1` the owner shortened this to 3 days with conditions: [ADR-0028, Amendment 2026-11-28](../design/decisions/ADR-0028-root-stability-and-independent-grammar-versioning.md#amendment-2026-11-28-rc1-exit)).
 
 ## Known-regression ratchet
