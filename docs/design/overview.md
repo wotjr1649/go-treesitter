@@ -45,8 +45,8 @@ artifacts/             evidence plane, append-only
 .github/workflows/     race and license lane (windows.yml), cross-platform engine lane (engine.yml)
 ```
 
-`tools/*` and `grammars/*` are separate Go modules. The `treesitter` package is the public import path; it is
-not versioned as a stable release yet (ADR-0022: first release is a v0.1.0 preview).
+`tools/*` and `grammars/*` are separate Go modules. The `treesitter` package is the public import path. From root `v1.0.0` it follows the 1.x contract of
+[api-stability.md](api-stability.md); the earlier `v0.x` tags are Previews (ADR-0022).
 
 ## Boundary rules
 
