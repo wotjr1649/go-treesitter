@@ -376,8 +376,8 @@ var grammar = engine.Grammar{
 			"recipe":          "v2-O3",
 			"tree-sitter-cli": "0.27.2",
 			"wasi-sdk":        "34.0",
-			"wasm2go":         "v0.4.21",
-			"wasm2go-sum":     "h1:F9xQyNnXIjWesQgt7tLxqVUg2pmxwBOrRCLpEFv3QUc=",
+			"wasm2go":         "v0.4.24",
+			"wasm2go-sum":     "h1:YJnURkB07fhS8psLGYz12VCD1e9rIlKfPi097AYD5lQ=",
 		},
 	},
 }
