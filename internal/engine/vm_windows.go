@@ -25,8 +25,6 @@ type osRegion struct {
 	size int
 }
 
-func (r *osRegion) addr() uintptr { return r.base }
-
 func (r *osRegion) reserve(size int) error {
 	p, _, e := procVirtualAlloc.Call(0, uintptr(size), memReserve, pageNoAccess)
 	if p == 0 {

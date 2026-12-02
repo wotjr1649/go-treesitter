@@ -2,16 +2,11 @@
 
 package engine
 
-import (
-	"syscall"
-	"unsafe"
-)
+import "syscall"
 
 // osRegion is one anonymous mmap reservation (PROT_NONE); commit makes the tail readable and writable. Fresh
 // anonymous pages read as zero, as wasm requires. UNEXECUTED in session 15: compiled by cross-vet only.
 type osRegion struct{ raw []byte }
-
-func (r *osRegion) addr() uintptr { return uintptr(unsafe.Pointer(unsafe.SliceData(r.raw))) }
 
 func (r *osRegion) reserve(size int) error {
 	b, err := syscall.Mmap(-1, 0, size, syscall.PROT_NONE, syscall.MAP_ANON|syscall.MAP_PRIVATE|mapExtra)
